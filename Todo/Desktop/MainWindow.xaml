@@ -1,0 +1,90 @@
+﻿<Window x:Class="Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Desktop"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800" Loaded="Window_Loaded">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" FlowDirection="RightToLeft">
+            <Button x:Name="logoutButton" Content="Logout" Click="logoutButton_Click"/>
+            <Label x:Name="userLoginLabel" Content="{Binding username}" ContentStringFormat="User: {0}" IsHitTestVisible="False"/>
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Margin="0,10,0,0">
+            <TabItem Header="Todos">
+                <Grid Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ListBox x:Name="TodoListBox" Grid.Column="0" Margin="0,0,5,0"
+                             DisplayMemberPath="name" SelectionChanged="TodoListBox_SelectionChanged"/>
+
+                    <Grid Grid.Column="1" Margin="5,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Grid.Row="0" Content="Name:"/>
+                        <TextBox x:Name="NameTextBox" Grid.Row="1" Margin="0,0,0,5"/>
+                        <Label Grid.Row="2" Content="Text:"/>
+                        <TextBox x:Name="TextTextBox" Grid.Row="3" AcceptsReturn="True"
+                                 TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+
+                        <StackPanel Grid.Row="4" Orientation="Horizontal" Margin="0,5,0,0">
+                            <Button x:Name="AddButton" Content="Add" Click="AddButton_Click" Margin="0,0,5,0"/>
+                            <Button x:Name="SaveButton" Content="Save" Click="SaveButton_Click" Margin="0,0,5,0"/>
+                            <Button x:Name="DeleteButton" Content="Delete" Click="DeleteButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="UsersTab" Header="Users" Visibility="Collapsed">
+                <Grid Margin="5">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="250"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ListBox x:Name="UserListBox" Grid.Column="0" Margin="0,0,5,0"
+                             DisplayMemberPath="username" SelectionChanged="UserListBox_SelectionChanged"/>
+
+                    <Grid Grid.Column="1" Margin="5,0,0,0">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Label Grid.Row="0" Content="Username:"/>
+                        <TextBox x:Name="NewUsernameTextBox" Grid.Row="1" Margin="0,0,0,5"/>
+                        <Label Grid.Row="2" Content="Password:"/>
+                        <PasswordBox x:Name="NewPasswordBox" Grid.Row="3" Margin="0,0,0,5"/>
+                        <CheckBox x:Name="NewUserIsAdminCheckBox" Grid.Row="4" Content="Admin" Margin="0,0,0,5"/>
+                        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,5,0,0">
+                            <Button x:Name="AddUserButton" Content="Add" Click="AddUserButton_Click" Margin="0,0,5,0"/>
+                            <Button x:Name="SaveUserButton" Content="Save" Click="SaveUserButton_Click" Margin="0,0,5,0"/>
+                            <Button x:Name="DeleteUserButton" Content="Delete" Click="DeleteUserButton_Click"/>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
